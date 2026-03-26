@@ -1,0 +1,202 @@
+.game-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  animation: fadeIn 0.4s ease-out;
+}
+
+.info-section {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+
+/* ── Turn Indicator ──────────────────────────────────────────────── */
+.turn-indicator {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.turn-dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-base);
+}
+
+.turn-dot.white {
+  background: radial-gradient(circle, #ffffff 40%, rgba(255, 255, 255, 0.3) 70%);
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.3);
+}
+
+.turn-dot.black {
+  background: radial-gradient(circle, #1a1a2e 40%, rgba(26, 26, 46, 0.8) 70%);
+  box-shadow: 0 0 18px rgba(100, 116, 139, 0.3);
+  border: 2px solid rgba(148, 163, 184, 0.3);
+}
+
+.turn-dot-inner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.turn-dot.white .turn-dot-inner {
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
+.turn-dot.black .turn-dot-inner {
+  background: #334155;
+  box-shadow: 0 0 8px rgba(51, 65, 85, 0.5);
+}
+
+.turn-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.turn-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.turn-color {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.move-counter {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  padding: var(--space-xs) var(--space-sm);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: var(--radius-sm);
+}
+
+/* ── Status Alerts ───────────────────────────────────────────────── */
+.status-alert {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.9rem;
+  animation: bounceIn 0.4s ease-out;
+}
+
+.alert-icon {
+  font-size: 1.2rem;
+}
+
+.status-alert.check {
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  color: var(--accent-gold-light);
+}
+
+.status-alert.checkmate {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: var(--accent-emerald-light);
+  animation: bounceIn 0.5s ease-out, glowPulse 2s infinite;
+}
+
+.status-alert.stalemate,
+.status-alert.draw {
+  background: rgba(148, 163, 184, 0.1);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: var(--text-secondary);
+}
+
+/* ── Captured Pieces ─────────────────────────────────────────────── */
+.captured-group {
+  margin-bottom: var(--space-sm);
+}
+
+.captured-group:last-child {
+  margin-bottom: 0;
+}
+
+.captured-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+}
+
+.color-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.white-indicator {
+  background: #f0f0f0;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.3);
+}
+
+.black-indicator {
+  background: #1a1a2e;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.material-adv {
+  color: var(--accent-emerald);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  margin-left: auto;
+}
+
+.captured-pieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  min-height: 28px;
+  align-items: center;
+}
+
+.captured-piece {
+  font-size: 1.3rem;
+  line-height: 1;
+  opacity: 0.85;
+  transition: opacity var(--transition-fast);
+}
+
+.captured-piece:hover {
+  opacity: 1;
+}
+
+.captured-piece.white-piece {
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.3));
+}
+
+.captured-piece.black-piece {
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.5));
+}
+
+.no-captures {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  opacity: 0.5;
+}

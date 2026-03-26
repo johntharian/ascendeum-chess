@@ -1,0 +1,21 @@
+.chessboard-wrapper {
+  position: relative;
+  width: 568px;   /* 560px board + 4px padding on each side */
+  height: 568px;
+  flex-shrink: 0;
+  border-radius: var(--radius-lg);
+  padding: 4px;
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.15), rgba(245, 158, 11, 0.1));
+  animation: fadeIn 0.5s ease-out;
+}
+
+.chessboard-wrapper.shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+/* Override react-chessboard promotion dialog */
+.chessboard-wrapper :global(.promotion-dialog) {
+  background: var(--bg-elevated) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: var(--radius-md) !important;
+}
